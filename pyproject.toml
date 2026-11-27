@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "entryclash"
+version = "0.1.0"
+description = "Find Python packages that would install the same command."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "park-bit"}]
+dependencies = []
+keywords = ["python-packaging", "wheel", "entry-points", "cli"]
+
+[project.scripts]
+entryclash = "entryclash:main"
+
+[project.urls]
+Repository = "https://github.com/park-bit/entryclash"
+Issues = "https://github.com/park-bit/entryclash/issues"
+
+[tool.setuptools]
+py-modules = ["entryclash"]

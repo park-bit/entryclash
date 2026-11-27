@@ -1,0 +1,3 @@
+# Two separate PyPI distributions that both declare the `dotenv` command.
+dotenv-cli==3.4.1 --hash=sha256:69f8ee14788d9cf611de022746a6486a87ccc672e95b73eb333e887e904e0053
+python-dotenv==1.0.1 --hash=sha256:f7b63ef50f1b690dddf550d03497b66d609393b40b564ed0d674909a68ebf16a
