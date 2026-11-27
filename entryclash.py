@@ -218,8 +218,6 @@ def main(argv=None):
     if args.json:
         print(json.dumps(result, indent=2))
     else:
-        if result["conflicts"]:
-            print("SIKE!!")
         for name, owners in result["commands"].items():
             print(name)
             for owner in owners:

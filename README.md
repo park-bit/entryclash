@@ -2,7 +2,7 @@
 
 Two Python packages can both install a command called `dotenv`. `which dotenv` (or `where.exe dotenv` on Windows) shows the launcher on your path. EntryClash shows **which packages claim that name**, including in wheels you haven't installed yet.
 
-Run it with Python 3.10 or newer. The [single-file CLI](https://github.com/park-bit/entryclash/releases/latest/download/entryclash.py) uses only the standard library.
+Install with `pip install entryclash` (or `uvx entryclash`), or download the [single-file CLI](https://github.com/park-bit/entryclash/releases/latest/download/entryclash.py) (Python 3.10+, standard library only).
 
 ## Try a real clash
 
@@ -14,7 +14,6 @@ python entryclash.py wheelhouse
 ```
 
 ```text
-SIKE!!
 dotenv
   dotenv-cli==3.4.1 -> dotenv_cli.cli:main
   python-dotenv==1.0.1 -> dotenv.__main__:cli
@@ -37,7 +36,7 @@ Use the `python` **from the environment you want to inspect**. A wheel directory
 In CI, use it as a GitHub Action on your built wheels (or run `entryclash.py` directly):
 
 ```yaml
-- uses: park-bit/entryclash@v0.1.3
+- uses: park-bit/entryclash@v0.1.4
   with:
     wheels: wheelhouse/
 ```
