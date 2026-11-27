@@ -39,7 +39,7 @@ In CI, point it at the wheels your build already resolved. Exit codes: **0** = n
 
 - **Entry points:** `console_scripts` and `gui_scripts` generate launchers. EntryClash compares their filenames on the OS where you run it, including `.exe` on Windows.
 - **Files shipped in a wheel:** If two wheels both ship `report.cmd` in their own `.data/scripts/` directories, the report names both wheels and prints the archive paths. In JSON the group is `wheel_scripts`. A nested file like `helpers/report.cmd` keeps its subdirectory, so it doesn't clash with `report.cmd` at the top level.
-- **Already installed:** If a distribution has a `RECORD` file, EntryClash checks its recorded paths under the current interpreter's scripts directory. These show up as `installed_scripts`; a generated launcher already counted by its entry point is counted only once. Without `RECORD`, only its entry points are visible.
+- **Already installed:** If a distribution has a `RECORD` file, EntryClash checks its recorded paths under the current interpreter's scripts directory. These show up as `installed_scripts`; a generated launcher already counted by its entry point is counted only once. Without `RECORD`, only its entry points are visible. [How to check a copied script when `RECORD` is missing](docs/missing-record.md).
 
 The report tells you who claims a filename, not which copy is on disk or which command your shell will run. Files outside that scripts directory, shell aliases and ordinary Python modules aren't checked. `--ignore-case` and `--no-ignore-case` change filename comparison; they don't change which launchers the host OS generates.
 
