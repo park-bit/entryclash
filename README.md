@@ -34,7 +34,15 @@ The second command exits with `1`: either package installed into the same script
 
 Use the `python` **from the environment you want to inspect**. A wheel directory is read one level deep. Supply one wheel per distribution for a single target environment; alternative builds aren't installed together. In `--against-env` mode a wheel replaces the installed version's declarations, just as an upgrade would. The report includes any existing clashes that would remain. Wheels alone are compared only with one another. EntryClash does not download dependencies.
 
-In CI, point it at the wheels your build already resolved. Exit codes: **0** = no matching collision found, **1** = at least one collision, **2** = unusable input. `--command NAME` accepts a command name or its launcher filename. `--json` includes the package, version and source of each claim.
+In CI, use it as a GitHub Action on your built wheels (or run `entryclash.py` directly):
+
+```yaml
+- uses: park-bit/entryclash@v0.1.3
+  with:
+    wheels: wheelhouse/
+```
+
+Exit codes: **0** = no matching collision found, **1** = at least one collision, **2** = unusable input. `--command NAME` accepts a command name or its launcher filename. `--json` includes the package, version and source of each claim.
 
 ### What gets checked?
 

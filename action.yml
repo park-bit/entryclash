@@ -1,0 +1,48 @@
+name: EntryClash
+description: Check Python packages or wheelhouses for colliding CLI commands.
+branding:
+  icon: alert-triangle
+  color: yellow
+
+inputs:
+  wheels:
+    description: Local .whl file(s) or wheel directory (space-separated). Omit to check the active Python environment.
+    required: false
+    default: ""
+  against-env:
+    description: Compare wheels against installed packages too ('true' or 'false').
+    required: false
+    default: "false"
+  command:
+    description: Look up a single command or launcher filename.
+    required: false
+    default: ""
+  json:
+    description: Print JSON instead of plain text ('true' or 'false').
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_WHEELS: ${{ inputs.wheels }}
+        INPUT_AGAINST_ENV: ${{ inputs.against-env }}
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_JSON: ${{ inputs.json }}
+      run: |
+        py=$(command -v python || command -v python3)
+        "$py" -B -c '
+        import os, shlex, subprocess, sys
+        args = [sys.executable, "-B", os.path.join(os.environ["ACTION_PATH"], "entryclash.py")]
+        if os.environ.get("INPUT_AGAINST_ENV", "").lower() == "true":
+            args.append("--against-env")
+        if os.environ.get("INPUT_COMMAND"):
+            args.extend(["--command", os.environ["INPUT_COMMAND"]])
+        if os.environ.get("INPUT_JSON", "").lower() == "true":
+            args.append("--json")
+        args.extend(shlex.split(os.environ.get("INPUT_WHEELS", "")))
+        raise SystemExit(subprocess.run(args).returncode)
+        '
