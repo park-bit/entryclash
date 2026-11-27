@@ -14,6 +14,7 @@ python entryclash.py wheelhouse
 ```
 
 ```text
+SIKE!!
 dotenv
   dotenv-cli==3.4.1 -> dotenv_cli.cli:main
   python-dotenv==1.0.1 -> dotenv.__main__:cli
