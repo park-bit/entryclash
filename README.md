@@ -2,7 +2,7 @@
 
 Two Python packages can both install a command called `dotenv`. `which dotenv` (or `where.exe dotenv` on Windows) shows the launcher on your path. EntryClash shows **which packages claim that name**, including in wheels you haven't installed yet.
 
-Run it with Python 3.10 or newer. The [single-file CLI](https://github.com/park-bit/entryclash/releases/download/v0.1.0/entryclash.py) uses only the standard library.
+Run it with Python 3.10 or newer. The [single-file CLI](https://github.com/park-bit/entryclash/releases/latest/download/entryclash.py) uses only the standard library.
 
 ## Try a real clash
 
@@ -27,19 +27,25 @@ The second command exits with `1`: either package installed into the same script
 | Question | Command |
 | --- | --- |
 | Does anything in this environment clash? | `python entryclash.py` |
-| Who declares `pytest` here? | `python entryclash.py --command pytest` |
+| Who claims `pytest` here? | `python entryclash.py --command pytest` |
 | What would clash after installing these wheels here? | `python entryclash.py --against-env wheelhouse` |
-| What will collide in a clean install? | `python entryclash.py --json wheelhouse` |
+| Which script filenames do these wheels have in common? | `python entryclash.py --json wheelhouse` |
 
 Use the `python` **from the environment you want to inspect**. A wheel directory is read one level deep. Supply one wheel per distribution for a single target environment; alternative builds aren't installed together. In `--against-env` mode a wheel replaces the installed version's declarations, just as an upgrade would. The report includes any existing clashes that would remain. Wheels alone are compared only with one another. EntryClash does not download dependencies.
 
-In CI, point it at the wheels your build already resolved. Exit codes: **0** = no matching collision, **1** = at least one collision, **2** = unusable input. `--command NAME` limits the check to that command. `--json` includes each declaration's original spelling, entry-point group, and Python target.
+In CI, point it at the wheels your build already resolved. Exit codes: **0** = no matching collision found, **1** = at least one collision, **2** = unusable input. `--command NAME` accepts a command name or its launcher filename. `--json` includes the package, version and source of each claim.
 
-EntryClash reads `console_scripts` and `gui_scripts` metadata. It reports declarations, not which executable won a previous install. Shell aliases, loose scripts and ordinary Python modules are outside its scope. Comparison is case-insensitive on Windows; use `--ignore-case` or `--no-ignore-case` to match the target filesystem when checking elsewhere.
+### What gets checked?
+
+- **Entry points:** `console_scripts` and `gui_scripts` generate launchers. EntryClash compares their filenames on the OS where you run it, including `.exe` on Windows.
+- **Files shipped in a wheel:** If two wheels both ship `report.cmd` in their own `.data/scripts/` directories, the report names both wheels and prints the archive paths. In JSON the group is `wheel_scripts`. A nested file like `helpers/report.cmd` keeps its subdirectory, so it doesn't clash with `report.cmd` at the top level.
+- **Already installed:** If a distribution has a `RECORD` file, EntryClash checks its recorded paths under the current interpreter's scripts directory. These show up as `installed_scripts`; a generated launcher already counted by its entry point is counted only once. Without `RECORD`, only its entry points are visible.
+
+The report tells you who claims a filename, not which copy is on disk or which command your shell will run. Files outside that scripts directory, shell aliases and ordinary Python modules aren't checked. `--ignore-case` and `--no-ignore-case` change filename comparison; they don't change which launchers the host OS generates.
 
 ## Credits and feedback
 
-Daniel Habenicht [described the CLI overwrite problem in pip](https://github.com/pypa/pip/issues/10863). The reader follows the [PyPA entry points specification](https://packaging.python.org/en/latest/specifications/entry-points/). The demo uses published wheels from [dotenv-cli](https://github.com/venthur/dotenv-cli) and [python-dotenv](https://github.com/theskumar/python-dotenv); neither is bundled here.
+Daniel Habenicht [described the CLI overwrite problem in pip](https://github.com/pypa/pip/issues/10863). The reader follows the PyPA specifications for [entry points](https://packaging.python.org/en/latest/specifications/entry-points/), [wheel installation paths](https://packaging.python.org/en/latest/specifications/binary-distribution-format/), and [installed file records](https://packaging.python.org/en/latest/specifications/recording-installed-packages/). Bundled entry-point wrappers follow [pip's installer behavior](https://github.com/pypa/pip/blob/24.0/src/pip/_internal/operations/install/wheel.py). The demo uses published wheels from [dotenv-cli](https://github.com/venthur/dotenv-cli) and [python-dotenv](https://github.com/theskumar/python-dotenv); neither is bundled here.
 
 If a launcher gives a surprising result, [open an issue](https://github.com/park-bit/entryclash/issues) with the package names and versions, OS, command you ran, and what you expected. To run the tests: `python -m unittest discover -s tests -v`.
 
